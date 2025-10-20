@@ -4,16 +4,22 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter the number: ");
         int a = scanner.nextInt();
-        int sum = sumOfDigits(a);
-        System.out.println("The sum of digits is: " + sum);
-    }
-    public static int sumOfDigits(int number) {
-        int sum = 0;
-        while (number != 0) { //говорим повторяй цикл, пока есть цифры в числе
-            int digit = number % 10;  //берем последнюю цифру числа
-            sum += digit;  //прибавляем её к сумме
-            number = number / 10;  //убираем последнюю цифру из числа
+        boolean result = isPrime(a);
+        if (result) {
+            System.out.println("Prime");  //делаться на 1 и на само себя
+        } else {
+            System.out.println("Not Prime");  //имеет больше двух делителей(1 тоже входит)
         }
-        return sum;  //возвращаем сумму
+    }
+    public static boolean isPrime(int number) {
+        if (number <= 1) {  //числа <= 1 не простые, поэтому возвращаем false
+            return false;
+        }
+        for(int i = 2; i < number; i++) {  //перебирает все числа от 2 до нашего number
+            if (number % i == 0)  {  //если число делиться на i = 2, то возвращает false, так как более двух делителей
+                return false;
+            }
+        }
+        return true;  //после проверки всех условии возварщает true
     }
 }

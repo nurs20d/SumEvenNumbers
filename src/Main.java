@@ -4,22 +4,16 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter the number: ");
         int a = scanner.nextInt();
-        boolean result = isPrime(a);
-        if (result) {
-            System.out.println("Prime");  //делаться на 1 и на само себя
-        } else {
-            System.out.println("Not Prime");  //имеет больше двух делителей(1 тоже входит)
-        }
+        int result = sumEvenNumbers(a);
+        System.out.println(result);
     }
-    public static boolean isPrime(int number) {
-        if (number <= 1) {  //числа <= 1 не простые, поэтому возвращаем false
-            return false;
-        }
-        for(int i = 2; i < number; i++) {  //перебирает все числа от 2 до нашего number
-            if (number % i == 0)  {  //если число делиться на i = 2, то возвращает false, так как более двух делителей
-                return false;
+    static int sumEvenNumbers(int n) {
+        int sum = 0;
+        for (int i = 1; i <= n; i++) {
+            if(i % 2 == 0){
+                sum += i;
             }
         }
-        return true;  //после проверки всех условии возварщает true
+        return sum;
     }
 }
